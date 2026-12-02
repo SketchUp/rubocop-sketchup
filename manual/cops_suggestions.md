@@ -321,3 +321,33 @@ class ExampleTool
 
 end
 ```
+
+<a name='toolbartimer'></a>
+## SketchupSuggestions/ToolbarTimer
+
+Enabled by default | Supports autocorrection
+--- | ---
+Enabled | No
+
+Wrapping `toolbar.restore` in `UI.start_timer` is redundant. It was a
+workaround for an issue in a very old version of SketchUp. There is no
+need to still be using this workaround.
+
+### Examples
+
+#### Creating a new toolbar
+
+```ruby
+# bad
+toolbar = UI::Toolbar.new('Example')
+# ...
+toolbar.restore
+UI.start_timer(0.1, false) {
+  toolbar.restore
+}
+
+# good
+toolbar = UI::Toolbar.new('Example')
+# ...
+toolbar.restore
+```

@@ -100,10 +100,21 @@ SketchupDeprecations/SketchupSet:
   Enabled: true
 
 
+SketchupPerformance/OpenSSL:
+  Description: Avoid using Ruby's OpenSSL within SketchUp.
+  Details: >-
+             A flaw in how it obtain random bits under Windows can severely
+             affect performance, freezing SketchUp for many minutes. This also
+             affects SecureRandom and anything else that depend on OpenSSL.
+             Net::HTTP is affected if connecting via HTTPS. Connecting via
+             plain HTTP is unaffected.
+  Reference: https://github.com/SketchUp/rubocop-sketchup/tree/main/manual/cops_performance.md#openssl
+  Enabled: true
+
 SketchupPerformance/OperationDisableUI:
   Description: Operations should disable the UI for performance gain.
   Reference: https://github.com/SketchUp/rubocop-sketchup/tree/main/manual/cops_performance.md#operationdisableui
-  Enabled: false
+  Enabled: true
 
 SketchupPerformance/SelectionBulkChanges:
   Description: >-
@@ -381,4 +392,9 @@ SketchupSuggestions/ToolUserInput:
                  When a tool is accepting user input, make sure to define
                  enableVCB?.
   Reference: https://github.com/SketchUp/rubocop-sketchup/tree/main/manual/cops_suggestions.md#tooluserinput
+  Enabled: true
+
+SketchupSuggestions/ToolbarTimer:
+  Description: Wrapping `toolbar.restore` in `UI.start_timer` is redundant.
+  Reference: https://github.com/SketchUp/rubocop-sketchup/tree/main/manual/cops_suggestions.md#toolbartimer
   Enabled: true
