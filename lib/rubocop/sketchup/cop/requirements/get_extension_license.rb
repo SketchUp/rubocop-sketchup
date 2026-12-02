@@ -59,6 +59,10 @@ module RuboCop
             validate_extension_id(argument)
           else
             location = argument.loc.expression
+            # Override the default severity of the Requirements department. A
+            # non-literal GUID is not guaranteed to be wrong, it only makes the
+            # license check easier to tamper with, so it is not a rejection
+            # reason like an invalid GUID is.
             add_offense(location, message: MSG_WRONG_TYPE, severity: :warning)
           end
         end
