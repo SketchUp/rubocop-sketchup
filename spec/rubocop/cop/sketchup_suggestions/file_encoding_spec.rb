@@ -112,4 +112,34 @@ describe RuboCop::Cop::SketchupSuggestions::FileEncoding, :config do
 
   end
 
+  context 'when targeting SketchUp 2020.1' do
+
+    let(:config) do
+      sketchup_version_config('SketchUp 2020.1')
+    end
+
+    it 'registers an offense for __FILE__ in method parameters' do
+      expect_offense(<<~RUBY)
+        path = File.dirname(__FILE__)
+               ^^^^^^^^^^^^^^^^^^^^^^ Beware encoding bug with `__FILE__` and `__dir__`.
+      RUBY
+    end
+
+  end
+
+  context 'when targeting SketchUp 2021.0' do
+
+    let(:config) do
+      sketchup_version_config('SketchUp 2021.0')
+    end
+
+    it 'registers an offense for __FILE__ in method parameters' do
+      expect_offense(<<~RUBY)
+        path = File.dirname(__FILE__)
+               ^^^^^^^^^^^^^^^^^^^^^^ Beware encoding bug with `__FILE__` and `__dir__`.
+      RUBY
+    end
+
+  end
+
 end

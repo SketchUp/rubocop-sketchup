@@ -9,7 +9,7 @@ module RuboCop
       # strings are used. Force encoding to work around this.
       #
       # This was fixed in Ruby 2.7, which shipped with SketchUp 2021.1. The cop
-      # only applies when targeting SketchUp 2020 or older.
+      # only applies when targeting SketchUp 2021.0 or older.
       #
       # @example Might fail
       #   basename = File.basename(__FILE__, '.*')
@@ -22,7 +22,7 @@ module RuboCop
 
         include SketchUp::SketchUpTargetRange
 
-        define_sketchup_target_max_version 'SketchUp 2020'
+        define_sketchup_target_max_version 'SketchUp 2021.0'
 
         MSG = 'Beware encoding bug with `__FILE__` and `__dir__`.'
 
