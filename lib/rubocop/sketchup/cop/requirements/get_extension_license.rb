@@ -8,11 +8,6 @@ module RuboCop
       # An invalid GUID, or one with extra whitespace, will make the license
       # check fail and is reported as an error.
       #
-      # It's also recommended to hardcode the extension GUID as a local string
-      # literal within the method doing the license check, since constants and
-      # other variables can be overwritten in Ruby. This is reported as a
-      # warning.
-      #
       # @example Bad - Invalid GUID
       #   Sketchup::Licensing.get_extension_license("4e215280-dd23-40c4")
       #
