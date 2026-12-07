@@ -18,6 +18,9 @@ loaded the lag will be minutes.
 
 It also affects `Net::HTTP` if making HTTPS connections.
 
+This only affected the Ruby versions shipped with SketchUp 2016 and
+older, so the cop only applies when targeting those versions.
+
 <a name='operationdisableui'></a>
 ## SketchupPerformance/OperationDisableUI
 
