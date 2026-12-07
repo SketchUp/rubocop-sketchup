@@ -11,7 +11,7 @@ module RuboCopSketchUp
     def update_versions(old_version, new_version, rubocop_version)
       max_rubocop_version = rubocop_version.requirements.last.last.to_s
       rubocop_requirements = rubocop_version.requirements.map { |requirement|
-        part = requirement.map(&:to_s).join(' ')
+        part = requirement.join(' ')
         "'#{part}'"
       }.join(', ')
       files = %w[README.md manual/installation.md manual/integration_with_other_tools.md]

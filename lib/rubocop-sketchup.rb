@@ -36,7 +36,7 @@ class RuboCop::Formatter::FormatterSet
 end
 
 # Make it easier to explore available methods on a method.
-class Object
+class Object # rubocop:disable Style/OneClassPerFile
   def methods!(queries = true) # rubocop:disable Style/OptionalBooleanParameter
     sorted = methods.sort - Object.class.instance_methods
     sorted.reject! { |m| m.to_s.end_with?('?') } unless queries
