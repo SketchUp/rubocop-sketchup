@@ -232,7 +232,7 @@ module Example
   @counter = 0
 end
 
-# good - reading a Dynamic Components global
+# acceptable - reading a Dynamic Components global
 puts $dc_observers
 ```
 
