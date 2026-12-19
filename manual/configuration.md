@@ -1,6 +1,6 @@
 # General
 
-Refer to the [RuboCop documentation](https://github.com/rubocop-hq/rubocop/blob/master/manual/configuration.md) about general configuration of RuboCop itself.
+Refer to the [RuboCop documentation](https://docs.rubocop.org/rubocop/latest/configuration.html) about general configuration of RuboCop itself.
 
 # `rubocop-sketchup` Configuration
 
