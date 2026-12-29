@@ -4,6 +4,19 @@ require 'spec_helper'
 
 describe RuboCop::Cop::SketchupSuggestions::Compatibility, :config do
 
+  context 'with the default configuration' do
+
+    let(:config) { RuboCop::Config.new(RuboCop::SketchUp::CONFIG) }
+
+    it 'checks compatibility against SketchUp 2016' do
+      expect_offense(<<~RUBY)
+        dialog = UI::HtmlDialog.new
+                 ^^^^^^^^^^^^^^ The class `UI::HtmlDialog` was added in SketchUp 2017 which is incompatible with target SketchUp 2016.
+      RUBY
+    end
+
+  end
+
   context 'incompatible features' do
 
     let(:config) do

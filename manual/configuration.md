@@ -48,41 +48,45 @@ AllCops:
 
 ## Target SketchUp Version
 
-The `SketchupSuggestions/Compatibility` cop checks for usage of the SketchUp API against a configured target version.
+The `SketchupSuggestions/Compatibility` cop reports uses of SketchUp API features
+introduced after the target version. The default target is SketchUp 2016.
 
-Currently the default is `SketchUp 2016`.
+For example, `UI::HtmlDialog` was introduced in SketchUp 2017. With the default
+configuration, running `rubocop --only SketchupSuggestions/Compatibility` reports
+an offense for `UI::HtmlDialog.new`.
 
-```
-rubocop --only SketchupSuggestions/Compatibility
-Inspecting 30 files
-.....................C........
-
-Offenses:
-
-examples/snippets/deprecations/compatibility.rb:9:13: C: SketchupSuggestions/Compatibility: The class Sketchup::ImageRep was added in SketchUp 2018 which is incompatible with target SketchUp 2014.
-    image = Sketchup::ImageRep.new
-            ^^^^^^^^^^^^^^^^^^
-examples/snippets/deprecations/compatibility.rb:23:13: C: SketchupSuggestions/Compatibility: The constant Geom::PolygonMesh::MESH_POINTS was added in SketchUp 2018 which is incompatible with target SketchUp 2014.
-    flags = Geom::PolygonMesh::MESH_POINTS | Geom::PolygonMesh::MESH_NORMALS
-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-examples/snippets/deprecations/compatibility.rb:38:5: C: SketchupSuggestions/Compatibility: The method #onPidChanged was added in SketchUp 2017 which is incompatible with target SketchUp 2014.
-    def onPidChanged(model, old_pid, new_pid) ...
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-30 files inspected, 3 offenses detected
-```
-
-This can be configured to match your own project structure by overwriting `AllCops/SketchUp/SourcePath` in your `.rubocop.yml`:
+Set `AllCops/SketchUp/TargetSketchUpVersion` in your `.rubocop.yml` to the
+oldest SketchUp version your extension supports. With the following configuration
+the same call passes the compatibility check.
 
 ```yml
 AllCops:
   SketchUp:
-    TargetSketchUpVersion: 2016 M1
+    TargetSketchUpVersion: 2017
 ```
+
+For a maintenance release, include the maintenance number, for example
+`TargetSketchUpVersion: 2016 M1`.
 
 Available versions are:
 
 ```
+2027
+2026.2
+2026.1
+2026
+2025 M2
+2025
+2024
+2023.1
+2023
+2022
+2021.1
+2021
+2020.1
+2020
+2019.2
+2019
 2018
 2017
 2016 M1
